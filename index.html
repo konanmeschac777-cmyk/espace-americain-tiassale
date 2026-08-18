@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Espace Américain de Tiassalé — Accueil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #0A2240;
+    --navy-hover: #143A6B;
+    --red: #B31942;
+    --red-hover: #8E1435;
+    --border: #E4E7EC;
+    --border-strong: #C9CFD6;
+    --ink: #1B1B1B;
+    --text: #3D4752;
+    --text-muted: #5C6670;
+    --surface-alt: #F1F4F8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #FFFFFF; font-family: 'Public Sans', system-ui, sans-serif; color: var(--ink); }
+  a { color: var(--navy); }
+  a:hover { color: var(--red); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); }
+
+  .topbar { background: var(--navy); color: #FFFFFF; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; font-family: 'IBM Plex Mono', monospace; }
+  .topbar .wrap { padding-top: 10px; padding-bottom: 10px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+  .topbar .muted { color: rgba(255,255,255,0.7); }
+
+  .site-header { border-bottom: 1px solid var(--border); background: #FFFFFF; position: sticky; top: 0; z-index: 20; }
+  .site-header .wrap { padding-top: 18px; padding-bottom: 18px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand-mark { width: 46px; height: 46px; border-radius: 6px; background: var(--navy); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .brand-mark span { width: 20px; height: 20px; border-radius: 50%; background: var(--red); display: block; }
+  .brand-name { font-family: 'Libre Franklin', sans-serif; font-weight: 700; font-size: 19px; color: var(--navy); line-height: 1.2; }
+  .brand-sub { font-size: 13px; color: var(--text-muted); letter-spacing: 0.04em; }
+  nav.main-nav { display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px; font-weight: 600; }
+  nav.main-nav a { color: var(--text); text-decoration: none; }
+  nav.main-nav a:hover { color: var(--red); }
+  nav.main-nav a.active { color: var(--navy); border-bottom: 3px solid var(--red); padding-bottom: 3px; }
+  .btn-cta { font-family: 'Public Sans', sans-serif; font-size: 15px; font-weight: 700; padding: 11px 20px; border-radius: 4px; background: var(--navy); color: #FFFFFF; text-decoration: none; }
+  .btn-cta:hover { background: var(--navy-hover); color: #FFFFFF; }
+
+  .hero-band { background: var(--navy); color: #FFFFFF; }
+  .hero-frame { max-width: 1240px; margin: 0 auto; padding: 24px 24px 0; }
+  .hero-media {
+    position: relative; border-radius: 8px; overflow: hidden; min-height: 460px; display: flex; align-items: flex-end;
+    background: var(--navy-hover);
+    background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.07) 0 2px, transparent 2px 12px);
+  }
+  .hero-media .tag { position: absolute; top: 16px; right: 18px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.75); background: rgba(10,34,64,0.6); padding: 5px 9px; border-radius: 3px; }
+  .hero-media-copy { padding: 48px 44px; display: flex; flex-direction: column; gap: 22px; max-width: 820px; }
+  .hero-media-copy .eyebrow { color: #E4A0B4; }
+  .hero-media-copy h1 { margin: 0; font-family: 'Libre Franklin', sans-serif; font-size: 52px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+  .hero-media-copy p { margin: 0; font-size: 18px; line-height: 1.6; color: rgba(255,255,255,0.85); max-width: 640px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; }
+  .btn-white { font-family: 'Public Sans', sans-serif; font-size: 16px; font-weight: 700; padding: 15px 26px; border-radius: 4px; background: #FFFFFF; color: var(--navy); text-decoration: none; }
+  .btn-white:hover { background: #E7ECF3; color: var(--navy); }
+  .btn-red { font-family: 'Public Sans', sans-serif; font-size: 16px; font-weight: 700; padding: 15px 26px; border-radius: 4px; background: var(--red); color: #FFFFFF; text-decoration: none; }
+  .btn-red:hover { background: var(--red-hover); color: #FFFFFF; }
+
+  .stats-band { max-width: 1240px; margin: 0 auto; padding: 40px 24px 48px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+  .stat-item { display: flex; flex-direction: column; gap: 6px; border-top: 3px solid var(--red); padding-top: 18px; }
+  .stat-item .num { font-family: 'Libre Franklin', sans-serif; font-size: 40px; font-weight: 800; line-height: 1; }
+  .stat-item .label { font-size: 15px; color: rgba(255,255,255,0.78); }
+
+  main { flex: 1; }
+  .section { max-width: 1240px; margin: 0 auto; padding: 64px 24px; display: flex; flex-direction: column; gap: 32px; }
+  .section-intro { display: flex; flex-direction: column; gap: 12px; max-width: 720px; }
+  .section-intro h2 { margin: 0; font-family: 'Libre Franklin', sans-serif; font-size: 34px; line-height: 1.2; font-weight: 800; color: var(--navy); }
+  .section-intro p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); }
+
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+  .service-card { border: 1px solid var(--border); border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; }
+  .service-card:hover { border-color: var(--navy); box-shadow: 0 6px 18px rgba(10,34,64,0.10); }
+  .service-icon { width: 40px; height: 40px; border-radius: 4px; background: var(--navy); display: flex; align-items: center; justify-content: center; }
+  .service-card h3 { margin: 0; font-family: 'Libre Franklin', sans-serif; font-size: 20px; font-weight: 700; color: var(--navy); line-height: 1.3; }
+  .service-card p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text); }
+  .service-link { margin-top: auto; font-size: 15px; font-weight: 700; color: var(--red); text-decoration: none; }
+  .service-link:hover { color: var(--red-hover); }
+  .service-note { margin-top: auto; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--text-muted); }
+
+  .about-section { background: var(--surface-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .about-grid { max-width: 1240px; margin: 0 auto; padding: 64px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; align-items: center; }
+  .about-copy { display: flex; flex-direction: column; gap: 16px; }
+  .about-copy h2 { margin: 0; font-family: 'Libre Franklin', sans-serif; font-size: 34px; line-height: 1.2; font-weight: 800; color: var(--navy); }
+  .about-copy p { margin: 0; font-size: 17px; line-height: 1.7; color: var(--text); }
+  .placeholder-img { height: 320px; border-radius: 6px; border: 1px solid #D6DCE4; background: #E7ECF3; background-image: repeating-linear-gradient(135deg, rgba(10,34,64,0.10) 0 2px, transparent 2px 11px); display: flex; align-items: flex-end; padding: 16px; }
+  .placeholder-img span { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--text-muted); background: rgba(255,255,255,0.9); padding: 5px 9px; border-radius: 3px; }
+
+  .practical-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+  .practical-col { display: flex; flex-direction: column; gap: 18px; }
+  .practical-col h2 { margin: 0; font-family: 'Libre Franklin', sans-serif; font-size: 34px; line-height: 1.2; font-weight: 800; color: var(--navy); }
+  .hours-row { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 16px; }
+  .hours-row .day { color: var(--text); }
+  .hours-row .time { font-weight: 700; color: var(--navy); }
+  .hours-row .time.closed { color: #8A939C; }
+  .practical-note { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-muted); }
+  .map-small { height: 220px; border-radius: 6px; border: 1px solid #D6DCE4; background: #E7ECF3; background-image: repeating-linear-gradient(135deg, rgba(10,34,64,0.10) 0 2px, transparent 2px 11px); display: flex; align-items: flex-end; padding: 14px; }
+  .map-small span { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--text-muted); background: rgba(255,255,255,0.9); padding: 5px 9px; border-radius: 3px; }
+  .find-info { display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.6; color: var(--text); }
+  .find-info .primary { font-weight: 700; color: var(--navy); }
+
+  footer { background: var(--navy); color: #FFFFFF; margin-top: auto; }
+  .footer-grid { max-width: 1240px; margin: 0 auto; padding: 52px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px; }
+  .footer-col { display: flex; flex-direction: column; gap: 12px; }
+  .footer-col .title { font-family: 'Libre Franklin', sans-serif; font-size: 18px; font-weight: 700; }
+  .footer-col .heading { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #E4A0B4; }
+  .footer-col .body { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.78); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.16); }
+  .footer-bottom .wrap { padding-top: 18px; padding-bottom: 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: rgba(255,255,255,0.6); }
+</style>
+</head>
+<body>
+
+<div style="min-height: 100vh; display: flex; flex-direction: column;">
+
+  <div class="topbar">
+    <div class="wrap">
+      <span>Réseau des Espaces Américains — Côte d'Ivoire</span>
+      <span class="muted">Entrée libre et gratuite</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand">
+        <div class="brand-mark"><span></span></div>
+        <div style="display:flex; flex-direction:column;">
+          <span class="brand-name">Espace Américain de Tiassalé</span>
+          <span class="brand-sub">Bibliothèque communautaire</span>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html" class="active">Accueil</a>
+        <a href="catalogue.html">Catalogue</a>
+        <a href="mon-espace.html">Mon espace</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a href="catalogue.html" class="btn-cta">Rechercher un livre</a>
+    </div>
+  </header>
+
+  <section class="hero-band">
+    <div class="hero-frame">
+      <div class="hero-media">
+        <span class="tag">photo de la salle de lecture</span>
+        <div class="hero-media-copy">
+          <span class="eyebrow">Bienvenue</span>
+          <h1>Bienvenue à l'Espace Américain de Tiassalé</h1>
+          <p>Un accès libre et gratuit aux livres, à l'apprentissage de l'anglais et aux ressources numériques, pour les élèves, les étudiants et toute la communauté de Tiassalé.</p>
+          <div class="hero-actions">
+            <a href="catalogue.html" class="btn-white">Explorer le catalogue</a>
+            <a href="#pratique" class="btn-red">Nous rendre visite</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stats-band">
+      <div class="stats-grid">
+        <div class="stat-item"><span class="num">2 400</span><span class="label">titres au catalogue</span></div>
+        <div class="stat-item"><span class="num">1 150</span><span class="label">membres inscrits</span></div>
+        <div class="stat-item"><span class="num">12</span><span class="label">ordinateurs disponibles</span></div>
+        <div class="stat-item"><span class="num">300</span><span class="label">visiteurs par semaine</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section">
+      <div class="section-intro">
+        <span class="eyebrow">Nos services</span>
+        <h2>Ce que vous trouverez sur place</h2>
+        <p>L'Espace est ouvert à tous, sans frais d'inscription. Les activités sont animées par l'équipe et par des bénévoles de la communauté.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-icon"><div style="width:16px; height:16px; background:#FFFFFF;"></div></div>
+          <h3>Bibliothèque &amp; prêt de livres</h3>
+          <p>Ouvrages en français et en anglais : littérature, sciences, histoire, jeunesse. Prêt de trois semaines avec la carte de lecteur.</p>
+          <a href="catalogue.html" class="service-link">Voir le catalogue</a>
+        </article>
+        <article class="service-card">
+          <div class="service-icon"><div style="width:16px; height:16px; border-radius:50%; background:#FFFFFF;"></div></div>
+          <h3>Club de conversation en anglais</h3>
+          <p>Séances hebdomadaires en petits groupes, tous niveaux, encadrées par des animateurs formés.</p>
+          <span class="service-note">Mercredi &amp; samedi</span>
+        </article>
+        <article class="service-card">
+          <div class="service-icon"><div style="width:18px; height:12px; border:2px solid #FFFFFF;"></div></div>
+          <h3>Accès Internet et ordinateurs</h3>
+          <p>Douze postes connectés pour la recherche documentaire, les candidatures et les cours en ligne.</p>
+          <span class="service-note">1 h par personne, gratuit</span>
+        </article>
+        <article class="service-card">
+          <div class="service-icon"><div style="width:16px; height:16px; background:#FFFFFF; transform:rotate(45deg);"></div></div>
+          <h3>Ateliers et événements communautaires</h3>
+          <p>Orientation scolaire, ateliers d'écriture, projections et rencontres ouvertes au public.</p>
+          <span class="service-note">Programme mensuel affiché</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <div class="about-grid">
+        <div class="about-copy">
+          <span class="eyebrow">À propos</span>
+          <h2>Un espace du réseau des American Spaces</h2>
+          <p>L'Espace Américain de Tiassalé fait partie du réseau des American Spaces, animé en partenariat avec l'ambassade des États-Unis en Côte d'Ivoire. Il met à disposition de la communauté locale une collection de livres, des ressources numériques et un programme d'activités éducatives, dans un lieu ouvert à tous les âges et gratuit.</p>
+        </div>
+        <div class="placeholder-img"><span>photo d'un atelier avec les jeunes</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="pratique">
+      <div class="practical-grid">
+        <div class="practical-col">
+          <span class="eyebrow">Informations pratiques</span>
+          <h2>Horaires d'ouverture</h2>
+          <div>
+            <div class="hours-row"><span class="day">Lundi – vendredi</span><span class="time">8h30 – 17h30</span></div>
+            <div class="hours-row"><span class="day">Samedi</span><span class="time">9h – 13h</span></div>
+            <div class="hours-row"><span class="day">Dimanche</span><span class="time closed">Fermé</span></div>
+          </div>
+          <p class="practical-note">La carte de lecteur est délivrée gratuitement sur place, sur présentation d'une pièce d'identité.</p>
+        </div>
+        <div class="practical-col">
+          <h2>Nous trouver</h2>
+          <div class="map-small"><span>plan de localisation</span></div>
+          <div class="find-info">
+            <span class="primary">Quartier Résidentiel, près de la mairie</span>
+            <span>Tiassalé, région de l'Agnéby-Tiassa, Côte d'Ivoire</span>
+            <span>+225 27 XX XX XX XX</span>
+            <span>espaceamericain.tiassale@example.ci</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <span class="title">Espace Américain de Tiassalé</span>
+        <span class="body">Quartier Résidentiel, près de la mairie<br />Tiassalé, Côte d'Ivoire</span>
+      </div>
+      <div class="footer-col">
+        <span class="heading">Horaires</span>
+        <span class="body">Lundi – vendredi : 8h30 – 17h30<br />Samedi : 9h – 13h<br />Dimanche : fermé</span>
+      </div>
+      <div class="footer-col">
+        <span class="heading">Contact</span>
+        <span class="body">+225 27 XX XX XX XX<br />espaceamericain.tiassale@example.ci</span>
+      </div>
+      <div class="footer-col">
+        <span class="heading">Emprunts</span>
+        <span class="body">3 semaines, renouvelable une fois<br />Carte de lecteur gratuite sur place</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="wrap">Membre du réseau des American Spaces</div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
